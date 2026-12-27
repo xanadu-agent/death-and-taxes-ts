@@ -372,6 +372,11 @@
       "tileHeight": 32
     }
   },
+  "fonts": [
+    "fScore",
+    "fStart",
+    "fTitle"
+  ],
   "sounds": {
     "aCoin": {
       "volume": 1

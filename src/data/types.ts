@@ -55,6 +55,8 @@ export interface GameData {
   sprites: Record<string, SpriteData>;
   objects: Record<string, ObjectData>;
   tilesets: Record<string, TilesetData>;
+  /** Names of the bitmap fonts in public/assets/fonts. */
+  fonts: string[];
   sounds: Record<string, { volume: number }>;
   rooms: Record<string, RoomData>;
 }

@@ -1,9 +1,9 @@
-import { ENTITY_CLASSES, Enemy, Player, type Entity } from '../src/sim/entities/index.ts';
+import { ENTITY_CLASSES, Enemy, Message, Player, Transition, type Entity } from '../src/sim/entities/index.ts';
 import type { World } from '../src/sim/World.ts';
 
 // Positions in the original's resource tables
 export const OBJECTS: Record<string, number> = {
-  oPlayer: 0, oGun: 2, oBullet: 3, oCoin: 7, oPit: 8, oParticle: 9, oZombie: 12, oZdog: 14,
+  oPlayer: 0, oGun: 2, oBullet: 3, oTransition: 4, oCoin: 7, oPit: 8, oParticle: 9, oText: 11, oZombie: 12, oZdog: 14,
 };
 const SPRITES = [
   'sPlayer_idle', 'sPlayer_walk', 'sPlayer_jump', 'sPlayer_hurt', 'sPlayer_ledge_grab', 'sLife', 'sDeath', 'sGun',
@@ -12,6 +12,8 @@ const SPRITES = [
 export const SOUNDS = [
   'aStep', 'aJump', 'aShot', 'aCoin', 'aHurt', 'aZombie', 'aZombie_explode', 'aCoin_explode', 'aGun_pickup', 'aZdog', 'aMusic',
 ];
+export const ROOMS = ['rTitle', 'rOne', 'rTwo', 'rEnd'];
+const MODES = ['off', 'next', 'goto', 'restart', 'intro'];
 const STATES = ['moving', 'ledgegrab', 'noop', 'hurt', 'death'];
 
 const number = (value: number) => String(Math.round(value * 1e6) / 1e6 || 0);
@@ -23,6 +25,8 @@ function describe(e: Entity): string {
   ];
   if (e instanceof Player) values.push(e.xspd, e.yspd, STATES.indexOf(e.state));
   if (e instanceof Enemy) values.push(e.hp, e.flash);
+  if (e instanceof Transition) values.push(MODES.indexOf(e.mode), e.closed);
+  if (e instanceof Message) values.push(e.letters);
   return values.map(number).join(' ');
 }
 
@@ -31,7 +35,7 @@ export function snapshot(world: World, sounds: string[], only?: string[]): strin
   const { hp, coins } = world.state;
   const { camera } = world;
   return [
-    [hp, coins, camera.x, camera.y].map(number).join(' '),
+    [ROOMS.indexOf(world.roomName), hp, coins, camera.x, camera.y].map(number).join(' '),
     sounds.map((s) => SOUNDS.indexOf(s)).join(' '),
     ...world.entities
       .filter((e) => e.object in OBJECTS && e.object in ENTITY_CLASSES && (!only || only.includes(e.object)))
@@ -68,8 +72,15 @@ export interface Recording {
   fire: string;
   /** [step, x, y]: the mouse position in the room from that step on. */
   aims: [number, number, number][];
-  /** [step, x, y]: puts the player there before that step, unless hurt or dying. */
-  teleports: [number, number, number][];
+  /**
+   * [step, x, y]: puts the player there before that step, unless hurt or dying.
+   * With an object, x and y are relative to the first of those, if the room has one.
+   */
+  teleports: [step: number, x: number, y: number, object?: string][];
+  /** Steps in which the restart key goes down. */
+  restarts: number[];
+  /** Level changes were switched off, to stay in one room. */
+  sameRoom: boolean;
   /** One 8-digit hash per step. */
   hashes: string;
 }

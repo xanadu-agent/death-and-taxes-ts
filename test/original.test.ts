@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { ENTITY_CLASSES } from '../src/sim/entities/index.ts';
 import { Random } from '../src/sim/Random.ts';
 import { newGame, World } from '../src/sim/World.ts';
 import { hash, seededRandom, snapshot, type Recording } from './snapshot.ts';
@@ -16,15 +17,16 @@ test('there are recordings', () => expect(files.length).toBeGreaterThan(0));
 
 test.each(files)('%s', (file) => {
   const recording: Recording = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
-  const { room, seed, only, keys, fire, aims, teleports, hashes } = recording;
+  const { room, seed, only, keys, fire, aims, teleports, restarts, sameRoom, hashes } = recording;
   const debugFile = new URL(`debug/${file}`, dir);
   const original: string[] | null = existsSync(debugFile) ? JSON.parse(readFileSync(debugFile, 'utf8')) : null;
 
   const state = newGame();
   const random = new Random(seededRandom(seed));
   let sounds: string[] = [];
-  const enter = () => new World(room, state, { random, playSound: (name) => sounds.push(name), ...(only && { only }) });
-  let world = enter();
+  const everything = Object.keys(ENTITY_CLASSES);
+  const objects = only ?? (sameRoom ? everything.filter((o) => o !== 'oLevelChange') : everything);
+  let world = new World(room, state, { random, playSound: (name) => sounds.push(name), only: objects });
   let [aimX, aimY] = [0, 0];
 
   for (let step = 0; step < keys.length; step++) {
@@ -32,19 +34,24 @@ test.each(files)('%s', (file) => {
     const aim = aims.find((a) => a[0] === step);
     if (aim) [, aimX, aimY] = aim;
     const teleport = teleports.find((t) => t[0] === step);
-    const player = world.player!;
-    if (teleport && player.state !== 'hurt' && player.state !== 'death') {
-      [, player.x, player.y] = teleport;
+    const player = world.player;
+    const anchor = teleport?.[3] ? world.entities.find((e) => e.object === teleport[3]) : { x: 0, y: 0 };
+    if (teleport && anchor && player && player.state !== 'hurt' && player.state !== 'death') {
+      player.x = anchor.x + teleport[1];
+      player.y = anchor.y + teleport[2];
       player.xspd = player.yspd = 0;
       player.state = 'moving';
     }
 
     const held = parseInt(keys[step]!, 16);
+    const before = parseInt(keys[step - 1] ?? '0', 16);
+    const restartPressed = restarts.includes(step);
     world.step({
       left: !!(held & 1), right: !!(held & 2), down: !!(held & 4), jump: !!(held & 8),
       fire: fire[step] === '1', aimX, aimY,
+      restartPressed, anyKeyPressed: restartPressed || (held & ~before) !== 0,
     });
-    if (world.restartRequested) world = enter();
+    if (world.exit) world = world.next();
 
     const actual = snapshot(world, sounds, only);
     if (hash(actual) === hashes.slice(step * 8, step * 8 + 8)) continue;

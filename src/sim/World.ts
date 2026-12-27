@@ -1,25 +1,13 @@
 import { game } from '../data/index.ts';
 import type { RoomData } from '../data/types.ts';
 import { overlaps, type Box } from './collision.ts';
-import { ENTITY_CLASSES, Gun, Player, type Entity } from './entities/index.ts';
+import { ENTITY_CLASSES, Gun, LevelChange, Player, Transition, type Entity } from './entities/index.ts';
 import { FollowCamera } from './FollowCamera.ts';
+import { NO_INPUT, type Input } from './input.ts';
 import { Random } from './Random.ts';
 import { instancesOf, solidsOf } from './room.ts';
 
 export const STEPS_PER_SECOND = 60;
-
-export interface Input {
-  left: boolean;
-  right: boolean;
-  down: boolean;
-  jump: boolean;
-  fire: boolean;
-  /** Mouse position in the room. */
-  aimX: number;
-  aimY: number;
-}
-
-export const NO_INPUT: Input = { left: false, right: false, down: false, jump: false, fire: false, aimX: 0, aimY: 0 };
 
 /** What carries over between rooms. */
 export interface GameState {
@@ -27,16 +15,29 @@ export interface GameState {
   maxHp: number;
   coins: number;
   gun: Gun | null;
+  /** Persistent objects from the previous room. */
+  carried: Entity[];
   jumpWasHeld: boolean;
 }
 
-export const newGame = (): GameState => ({ hp: 3, maxHp: 3, coins: 0, gun: null, jumpWasHeld: false });
+export const newGame = (): GameState => ({
+  hp: 3,
+  maxHp: 3,
+  coins: 0,
+  gun: null,
+  carried: [],
+  jumpWasHeld: false,
+});
+
+export const TITLE_ROOM = 'rTitle';
+const FIRST_ROOM = 'rOne';
 
 /** Which objects react to touching which, in the order the original checks them. */
 const COLLISIONS: [object: string, others: string[]][] = [
   ['oPlayer', ['oCoin', 'oPit', 'oEnemy_parent']],
   ['oGun', ['oPlayer']],
   ['oBullet', ['oCoin', 'oEnemy_parent']],
+  ['oLevelChange', ['oPlayer']],
   ['oParticle', ['oSolid']],
   ['oChest', ['oPlayer']],
 ];
@@ -53,6 +54,7 @@ export interface WorldOptions {
  * with the original game, so changing the order of anything here is likely to break them.
  */
 export class World {
+  readonly roomName: string;
   readonly room: RoomData;
   readonly state: GameState;
   readonly random: Random;
@@ -62,8 +64,9 @@ export class World {
   player: Player | null = null;
   input: Input = NO_INPUT;
   jumpReleased = false;
-  /** Set when the player has died: replace this World with a new one for the same room. */
-  restartRequested = false;
+  /** Set when the room is over: replace this World with next(). */
+  exit: { room: string; newGame: boolean } | null = null;
+  private readonly options: WorldOptions;
 
   /** Sorted by depth, front first. New instances wait at the end until settle(). */
   entities: Entity[] = [];
@@ -73,6 +76,8 @@ export class World {
   private phase = 1;
 
   constructor(roomName: string, state: GameState, options: WorldOptions = {}) {
+    this.roomName = roomName;
+    this.options = options;
     this.room = game.rooms[roomName]!;
     this.state = state;
     this.random = options.random ?? new Random();
@@ -81,24 +86,28 @@ export class World {
     this.camera = new FollowCamera(this.room);
 
     const fresh: Entity[] = [];
-    const carriedGun = state.gun;
-    for (const { object, layer, x, y, scaleX, scaleY } of this.placedEntities(options.only)) {
-      if (object === 'oGun' && carriedGun) continue;
+    for (const { object, layer, x, y, scaleX, scaleY, target, order } of this.placedEntities(options.only)) {
+      const placedId = `${roomName}#${order}`;
+      if (state.carried.some((e) => e.placedId === placedId)) continue;
       const entity = this.add(object, x, y, layer);
+      entity.placedId = placedId;
       entity.scaleX = scaleX;
       entity.scaleY = scaleY;
       if (entity instanceof Player) this.player = entity;
       if (entity instanceof Gun) state.gun = entity;
+      if (entity instanceof LevelChange) entity.target = target!;
       fresh.push(entity);
     }
     for (const entity of fresh) entity.onCreate();
-    this.settle();
-    if (carriedGun) {
-      carriedGun.world = this;
-      this.entities.push(carriedGun);
-      this.created.push(carriedGun);
-      this.settle();
+    // Like GameMaker, insert persistent objects before the new ones are sorted. That decides who goes
+    // first at the same depth.
+    for (const entity of state.carried) {
+      entity.world = this;
+      this.insertByDepth(entity);
+      this.created.push(entity);
     }
+    state.carried = [];
+    this.settle();
   }
 
   private placedEntities(only?: string[]) {
@@ -126,8 +135,34 @@ export class World {
     return entity;
   }
 
-  requestRestart() {
-    this.restartRequested = true;
+  /** How far the transition's black bars are closed, from 0 to 1. */
+  get barsClosed(): number {
+    const active = this.entities.filter((e) => e instanceof Transition).filter((t) => t.mode !== 'off');
+    return Math.max(0, ...active.map((t) => t.closed));
+  }
+
+  /** Port of the SlideTransition script. */
+  startTransition(mode: 'goto' | 'restart', target?: string) {
+    for (const entity of this.entities) if (entity instanceof Transition) entity.start(mode, target);
+  }
+
+  /** room_goto(): ends this room at once. */
+  goTo(room: string) {
+    this.exit ??= { room, newGame: false };
+  }
+
+  /** game_restart() */
+  restartGame() {
+    this.exit ??= { room: TITLE_ROOM, newGame: true };
+  }
+
+  /** The world to continue in after an exit. */
+  next(): World {
+    const { room, newGame: reset } = this.exit!;
+    const state = reset ? { ...newGame(), jumpWasHeld: this.state.jumpWasHeld } : this.state;
+    // GameMaker carries persistent objects over in reverse order.
+    if (!reset) state.carried = this.entities.filter((e) => !e.dead && game.objects[e.object]!.persistent).reverse();
+    return new World(room, state, this.options);
   }
 
   /** place_empty(): whether nothing at all would touch the entity at (x, y). */
@@ -138,13 +173,17 @@ export class World {
   step(input: Input) {
     this.input = input;
     this.jumpReleased = this.state.jumpWasHeld && !input.jump;
+    const jumpPressed = input.jump && !this.state.jumpWasHeld;
     this.state.jumpWasHeld = input.jump;
 
     this.animate();
     this.each((e) => e.onBeginStep());
     this.runAlarms();
-    if (this.restartRequested) return;
+    if (this.exit) return;
+    if (input.restartPressed && this.player) this.startTransition('restart');
+    if (jumpPressed && this.roomName === TITLE_ROOM) this.goTo(FIRST_ROOM);
     this.each((e) => e.onStep());
+    if (this.exit) return;
     for (const entity of this.entities) entity.applyMotion();
     this.collide();
     this.settle();
@@ -158,9 +197,9 @@ export class World {
     this.each((e) => e.onPostDraw());
   }
 
-  /** Run an event on every live instance, including those created while it runs. */
+  /** Run an event on every live instance, including those created while it runs, until the room ends. */
   private each(event: (entity: Entity) => void) {
-    for (let i = 0; i < this.entities.length; i++) {
+    for (let i = 0; i < this.entities.length && !this.exit; i++) {
       const entity = this.entities[i]!;
       if (!entity.dead) event(entity);
     }
@@ -186,7 +225,7 @@ export class World {
   private runAlarms() {
     const phase = this.phase++;
     this.each((entity) => {
-      if (entity.bornInPhase > phase || this.restartRequested) return;
+      if (entity.bornInPhase > phase) return;
       const alarm = Math.trunc(entity.alarm);
       if (alarm < 0) return;
       entity.alarm = alarm - 1;
@@ -219,10 +258,12 @@ export class World {
   /** Move new instances to their place in the depth order. */
   private settle() {
     const added = this.entities.splice(this.settled);
-    for (const entity of added) {
-      const index = this.entities.findIndex((e) => entity.depth < e.depth);
-      this.entities.splice(index < 0 ? this.entities.length : index, 0, entity);
-    }
+    for (const entity of added) this.insertByDepth(entity);
     this.settled = this.entities.length;
+  }
+
+  private insertByDepth(entity: Entity) {
+    const index = this.entities.findIndex((e) => entity.depth < e.depth);
+    this.entities.splice(index < 0 ? this.entities.length : index, 0, entity);
   }
 }

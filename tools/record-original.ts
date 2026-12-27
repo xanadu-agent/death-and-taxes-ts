@@ -6,28 +6,27 @@
  *   npm run record -- --debug      also saves full snapshots, to find out what differs
  *
  * The original gets a seeded random generator, scripted keys and mouse, and runs as fast as it can.
- * The script regularly moves the player next to something interesting. Level changes are switched off.
+ * The script regularly moves the player next to something interesting.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { game } from '../src/data/index.ts';
 import { boxOf, overlaps } from '../src/sim/collision.ts';
-import { hash, OBJECTS, seededRandom, type Recording } from '../test/snapshot.ts';
+import { hash, OBJECTS, ROOMS, seededRandom, type Recording } from '../test/snapshot.ts';
 
 const STEPS = 2400;
 const SEGMENT = 100;
 const root = resolve(import.meta.dirname, '..');
 const out = join(root, 'test/recordings');
 const debug = process.argv.includes('--debug');
-const ROOM_INDEX: Record<string, number> = { rOne: 1, rTwo: 2, rEnd: 3 };
 
 const RUNS: { name: string; room: string; seed: number; only?: string[] }[] = [
   // The player alone, for long undisturbed movement
   { name: 'movement-rOne', room: 'rOne', seed: 1, only: ['oPlayer'] },
   { name: 'movement-rTwo', room: 'rTwo', seed: 2, only: ['oPlayer'] },
   { name: 'movement-rEnd', room: 'rEnd', seed: 3, only: ['oPlayer'] },
-  // Everything
+  // Everything in one room, with level changes off
   { name: 'rOne-a', room: 'rOne', seed: 4 },
   { name: 'rOne-b', room: 'rOne', seed: 5 },
   { name: 'rTwo-a', room: 'rTwo', seed: 6 },
@@ -35,13 +34,18 @@ const RUNS: { name: string; room: string; seed: number; only?: string[] }[] = [
   { name: 'rTwo-c', room: 'rTwo', seed: 8 },
   { name: 'rTwo-d', room: 'rTwo', seed: 9 },
   { name: 'rEnd', room: 'rEnd', seed: 10 },
+  // The whole game from the title screen, over and over
+  { name: 'game-a', room: 'rTitle', seed: 11 },
+  { name: 'game-b', room: 'rTitle', seed: 12 },
+  { name: 'game-c', room: 'rTitle', seed: 13 },
 ];
 
 function makeScript({ room: roomName, seed, only }: (typeof RUNS)[number]): Omit<Recording, 'hashes'> {
   const rnd = seededRandom(seed * 1000);
   const int = (low: number, high: number) => low + Math.floor(rnd() * (high - low + 1));
   const pick = <T>(list: T[]): T => list[int(0, list.length - 1)]!;
-  const room = game.rooms[roomName]!;
+  const wholeGame = roomName === 'rTitle';
+  const room = game.rooms[wholeGame ? 'rTwo' : roomName]!;
   const instances = room.layers.flatMap((l) => (l.type === 'instances' ? l.instances : []));
   const solids = instances
     .filter((i) => i.object === 'oSolid')
@@ -56,6 +60,7 @@ function makeScript({ room: roomName, seed, only }: (typeof RUNS)[number]): Omit
   };
   const teleports: Recording['teleports'] = [];
   const aims: Recording['aims'] = [];
+  const restarts: number[] = [];
 
   const isFree = (x: number, y: number) => {
     const box = { left: x - 28, right: x + 28, top: y - 28, bottom: y + 28 };
@@ -65,7 +70,15 @@ function makeScript({ room: roomName, seed, only }: (typeof RUNS)[number]): Omit
 
   for (let start = 0; start < STEPS; start += SEGMENT) {
     let toward = int(1, 2); // key to walk toward the goal
-    for (let attempt = 0; start > 0 && attempt < 1000; attempt++) {
+    if (wholeGame && start > 0) {
+      // Mostly head for the way out, sometimes via something else
+      if (rnd() < 0.3) teleports.push([start, int(-40, 40), int(-40, 0), pick(['oCoin', 'oGun', 'oZombie', 'oZdog'])]);
+      const [x, y, exit] = teleports.length % 2 ? [-60, 60, 'oLevelChange'] : [-60, -10, 'oChest'];
+      teleports.push([start + 40, x as number, y as number, exit as string]);
+      hold(keys, start + 40, 45, 2);
+      if (rnd() < 0.1) restarts.push(start + int(10, 90));
+    }
+    for (let attempt = 0; !wholeGame && start > 0 && attempt < 1000; attempt++) {
       toward = int(1, 2);
       let x: number, y: number;
       if (gun && !only && start % 600 === SEGMENT) {
@@ -101,25 +114,28 @@ function makeScript({ room: roomName, seed, only }: (typeof RUNS)[number]): Omit
     fire: fire.join(''),
     aims,
     teleports,
+    restarts,
+    sameRoom: !wholeGame,
   };
 }
 
 /** Add hooks to the minified export. The names were matched by hand against the GML source. */
-function patch(js: string, only: boolean): string {
+function patch(js: string, only: boolean, sameRoom: boolean): string {
   const replace = (from: string, to: string) => {
     if (js.split(from).length !== 2) throw new Error(`Expected exactly one match for ${from}`);
     js = js.replace(from, () => to);
   };
   if (only) replace('_g4:[7,_h4,8,_i4,13,_j4]', '_g4:[]'); // oPlayer's collisions
-  replace('_d4:_K4,_f4:[],_g4:[0,_L4]', '_d4:_K4,_f4:[],_g4:[]'); // oLevelChange's collision
-  replace('function _n4(', 'function _n4(a,b){if(_L7.__7()==0){__run.started=true;_08(__run.roomIndex)}}function __n4('); // title
+  if (sameRoom) replace('_d4:_K4,_f4:[],_g4:[0,_L4]', '_d4:_K4,_f4:[],_g4:[]'); // oLevelChange's collision
+  replace('function _n4(', 'function _n4(a,b){if(!__run.started){__run.started=true;_08(__run.roomIndex)}else __n4(a,b)}function __n4('); // title
   replace('function _u7(', 'function _u7(k){return __run.held(k,__run.step)}function __u7('); // keyboard_check
   replace('function _z7(', 'function _z7(k){return __run.held(k,__run.step-1)&&!__run.held(k,__run.step)}function __z7(');
+  replace('function _Z7(', 'function _Z7(k){return __run.pressed(k)}function __Z7('); // keyboard_check_pressed
   replace('function _h8(', 'function _h8(b){return Number(__run.script.fire[__run.step])}function __h8('); // mouse_check_button
   replace('function _PV(', 'function _PV(){return __run.aim[0]}function __PV('); // mouse_x
   replace('function _QV(', 'function _QV(){return __run.aim[1]}function __QV('); // mouse_y
   replace('function _2K(', 'function _2K(){return __run.random()}function __2K('); // source of all random functions
-  replace('function _a7(', 'function _a7(s){__run.sounds.push(s)}function __a7('); // audio_play_sound
+  replace('function _a7(', 'function _a7(s){if(s!=10)__run.sounds.push(s)}function __a7('); // audio_play_sound, except music
   replace('function _EO2(){', 'function _EO2(){if(__run.started)__run.play();else __EO2()}function __EO2(){'); // one step
   return js;
 }
@@ -130,7 +146,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 
 async function record(run: (typeof RUNS)[number]) {
   const script = makeScript(run);
-  const js = patch(source, run.only !== undefined);
+  const js = patch(source, run.only !== undefined, script.sameRoom);
   const page = await (await browser.newContext({ viewport: { width: 960, height: 540 } })).newPage();
   page.on('pageerror', (e) => console.error(`${run.name}: ${e.message}`));
   await page.route('**/*', (route) => {
@@ -145,7 +161,7 @@ async function record(run: (typeof RUNS)[number]) {
 
   await page.addInitScript(`globalThis.__seededRandom = ${seededRandom.toString()};`);
   await page.addInitScript(
-    ({ script, roomIndex, objects }) => {
+    ({ script, roomIndex, objects, objectIndex }) => {
       const w = window as any;
       const bits: Record<number, number> = { 65: 1, 68: 2, 83: 4, 32: 8 };
       const number = (value: number) => String(Math.round(value * 1e6) / 1e6 || 0);
@@ -156,13 +172,15 @@ async function record(run: (typeof RUNS)[number]) {
         const values = [i._pI1, i.x, i.y, i._oV, i._qG, i._87, i._pV, i._o8, i._z5, i._A5, i._qV];
         if (i._pI1 === 0) values.push(i._V6, i._Y6, i._97); // xspd, yspd, state
         if (i._pI1 === 12 || i._pI1 === 14) values.push(i._f7, i._w8); // hp, flash
+        if (i._pI1 === 4) values.push(i._57, i._D8); // mode, percent
+        if (i._pI1 === 11) values.push(i._19); // letters
         return values.map(number).join(' ');
       };
 
       const run = (w.__run = {
         script,
         roomIndex,
-        started: false,
+        started: roomIndex === 0, // the title screen comes first anyway
         done: false,
         step: 0,
         aim: [0, 0],
@@ -170,6 +188,12 @@ async function record(run: (typeof RUNS)[number]) {
         rows: [] as string[],
         random: w.__seededRandom(script.seed),
         held: (key: number, step: number) => Number((parseInt(script.keys[step] ?? '0', 16) & bits[key]!) !== 0),
+        pressed(key: number) {
+          const down = (step: number) => parseInt(script.keys[step] ?? '0', 16);
+          const fresh = down(run.step) & ~down(run.step - 1);
+          // Key 1 stands for any key
+          return Number(key === 1 ? fresh !== 0 || script.restarts.includes(run.step) : (fresh & bits[key]!) !== 0);
+        },
         play() {
           if (run.done) return;
           run.done = true;
@@ -179,14 +203,23 @@ async function record(run: (typeof RUNS)[number]) {
             if (aim) run.aim = [aim[1], aim[2]];
             const teleport = script.teleports.find((t) => t[0] === run.step);
             const player = alive().find((i: any) => i._pI1 === 0);
-            if (teleport && player._97 < 3) {
-              player._Ig(teleport[1], teleport[2]);
+            const anchor = teleport?.[3] ? alive().find((i: any) => i._pI1 === objectIndex[teleport[3]!]) : { x: 0, y: 0 };
+            if (teleport && anchor && player && player._97 < 3) {
+              player._Ig(anchor.x + teleport[1], anchor.y + teleport[2]);
               player._V6 = player._Y6 = player._97 = 0;
             }
 
+            if (script.restarts.includes(run.step)) w._Rr2[82] = 1; // the R key goes down
             w.__EO2();
             if (w.__O !== -1) {
-              w._xO2(w.__O); // room_restart
+              if (w.__O === w._6P) {
+                // game_restart, as the main loop does it
+                w._zO2();
+                w._TH._zG2();
+                w._bO2();
+              } else {
+                w._xO2(w.__O); // room_goto, room_restart
+              }
               w._BO2(); // sort the new instances by depth, which otherwise happens early in the next step
             }
 
@@ -194,7 +227,7 @@ async function record(run: (typeof RUNS)[number]) {
             const camera = w._PX1._wW1(w._ea._lC1(0)._6Z1);
             run.rows.push(
               [
-                [stats._f7, stats._R7, camera._5X1(), camera._7X1()].map(number).join(' '),
+                [w._ea.id, stats._f7, stats._R7, camera._5X1(), camera._7X1()].map(number).join(' '),
                 run.sounds.join(' '),
                 ...alive()
                   .filter((i: any) => objects.includes(i._pI1))
@@ -205,7 +238,11 @@ async function record(run: (typeof RUNS)[number]) {
         },
       });
     },
-    { script, roomIndex: ROOM_INDEX[run.room]!, objects: (run.only ?? Object.keys(OBJECTS)).map((o) => OBJECTS[o]!) },
+    { script, 
+      roomIndex: ROOMS.indexOf(run.room),
+      objects: (run.only ?? Object.keys(OBJECTS)).map((o) => OBJECTS[o]!),
+      objectIndex: { ...OBJECTS, oLevelChange: 5, oChest: 10 } as Record<string, number>,
+    },
   );
   await page.goto('http://original.test/ld43/index.html');
   await page.waitForFunction((steps) => (window as any).__run.rows.length >= steps, STEPS, { timeout: 50_000 });

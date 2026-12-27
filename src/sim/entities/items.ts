@@ -57,6 +57,8 @@ export class Chest extends Entity {
   override onCollision() {
     this.world.state.coins = 0;
     this.world.player!.state = 'noop';
+    const { width, height } = this.world.room;
+    this.world.spawn('oText', width / 2, height / 2, 'Coins');
   }
 }
 

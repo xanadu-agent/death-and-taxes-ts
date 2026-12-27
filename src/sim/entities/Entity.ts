@@ -30,6 +30,8 @@ export class Entity {
   alarm = -1;
   gravity = 0;
   dead = false;
+  /** Which placed instance this is, so a room doesn't create a persistent one twice. */
+  placedId: string | null = null;
   /** Keeps an instance out of the event phase it was created in. */
   bornInPhase = 0;
 

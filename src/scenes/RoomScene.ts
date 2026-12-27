@@ -1,31 +1,38 @@
 import Phaser from 'phaser';
 import { game } from '../data/index.ts';
 import type { LayerData } from '../data/types.ts';
-import { Enemy, type Entity } from '../sim/entities/index.ts';
+import { Enemy, Message, type Entity } from '../sim/entities/index.ts';
 import { WHITE } from '../sim/entities/Entity.ts';
-import { newGame, STEPS_PER_SECOND, World, type GameState, type Input } from '../sim/World.ts';
+import type { Input } from '../sim/input.ts';
+import { newGame, STEPS_PER_SECOND, TITLE_ROOM, World } from '../sim/World.ts';
+import { HudScene } from './HudScene.ts';
 
 const STEP_MS = 1000 / STEPS_PER_SECOND;
 /** After a long pause (e.g. a hidden tab), skip time instead of catching up. */
 const MAX_STEPS_PER_FRAME = 5;
+/** Read by the development server only. */
+const DEV_PARAMS = new URLSearchParams(location.search);
 const FLASH_TINT = 0xfa7878;
 
+const MESSAGE_BORDER = 10;
+
 interface RoomSceneData {
-  room?: string;
-  state?: GameState;
+  world?: World;
 }
 
 /**
  * Runs a World and draws it.
  *
- * Keys: A/D move, space jumps, S lets go of a ledge, the mouse aims and fires.
- * For development: 1-4 start a new game in that room, H shows collision boxes and invisible objects,
- * `?room=rTwo` opens a room directly, and `&boxes` starts with the boxes shown.
+ * Keys: A/D move, space jumps, S lets go of a ledge, the mouse aims and fires,
+ * R restarts the game.
+ * With the development server only: 1-4 start a new game in that room, H shows collision boxes and
+ * invisible objects, `?room=rTwo` opens a room directly, and `&boxes` starts with the boxes shown.
  */
 export class RoomScene extends Phaser.Scene {
-  private roomName = '';
-  private state!: GameState;
-  private world!: World;
+  world!: World;
+  private messages: Phaser.GameObjects.Container | null = null;
+  private restartPressed = false;
+  private anyKeyPressed = false;
   private readonly images = new Map<Entity, Phaser.GameObjects.Image>();
   private boxes!: Phaser.GameObjects.Graphics;
   private keys!: Record<'left' | 'right' | 'down' | 'jump', Phaser.Input.Keyboard.Key>;
@@ -36,14 +43,15 @@ export class RoomScene extends Phaser.Scene {
   }
 
   init(data: RoomSceneData) {
-    const requested = data.room ?? new URLSearchParams(location.search).get('room') ?? '';
-    this.roomName = requested in game.rooms ? requested : game.roomOrder[0]!;
-    this.state = data.state ?? newGame();
+    this.world = data.world ?? this.newWorld((import.meta.env.DEV && DEV_PARAMS.get('room')) || TITLE_ROOM);
   }
 
   preload() {
     for (const [name, s] of Object.entries(game.sprites)) {
       this.load.spritesheet(name, `assets/sprites/${name}.png`, { frameWidth: s.width, frameHeight: s.height });
+    }
+    for (const name of game.fonts) {
+      this.load.bitmapFont(name, `assets/fonts/${name}.png`, `assets/fonts/${name}.xml`);
     }
     for (const name of Object.keys(game.sounds)) {
       this.load.audio(name, [`assets/sounds/${name}.ogg`, `assets/sounds/${name}.mp3`]);
@@ -53,29 +61,44 @@ export class RoomScene extends Phaser.Scene {
   create() {
     this.elapsed = 0;
     this.images.clear(); // the previous room's images were destroyed with the scene
-    this.world = new World(this.roomName, this.state, {
-      playSound: (name) => this.sound.play(name, { volume: game.sounds[name]!.volume }),
-    });
+    this.messages = null;
+    this.restartPressed = this.anyKeyPressed = false;
 
     const { room } = this.world;
     for (const layer of room.layers) this.addLayer(layer);
     this.boxes = this.add.graphics().setDepth(1);
-    this.boxes.setVisible(new URLSearchParams(location.search).has('boxes'));
+    this.boxes.setVisible(import.meta.env.DEV && DEV_PARAMS.has('boxes'));
 
     // Zoom around the top left corner, so scrollX and scrollY are the view's position.
     this.cameras.main.setOrigin(0, 0).setZoom(this.scale.width / room.view.width);
 
     const keyboard = this.input.keyboard!;
     this.keys = keyboard.addKeys({ left: 'A', right: 'D', down: 'S', jump: 'SPACE' }) as typeof this.keys;
-    keyboard.on('keydown-H', () => this.boxes.setVisible(!this.boxes.visible));
-    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, i) => {
-      keyboard.on(`keydown-${key}`, () => this.enter(game.roomOrder[i]!, newGame()));
+    keyboard.on('keydown', (event: KeyboardEvent) => {
+      if (event.repeat) return;
+      this.anyKeyPressed = true;
+      if (event.code === 'KeyR') this.restartPressed = true;
     });
+    if (import.meta.env.DEV) {
+      keyboard.on('keydown-H', () => this.boxes.setVisible(!this.boxes.visible));
+      ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, i) => {
+        keyboard.on(`keydown-${key}`, () => this.enter(this.newWorld(game.roomOrder[i]!)));
+      });
+    }
+
+    if (!this.sound.get('aMusic')) this.sound.add('aMusic', { loop: true, volume: game.sounds['aMusic']!.volume }).play();
+    if (!this.scene.isActive(HudScene.KEY)) this.scene.launch(HudScene.KEY);
     this.draw();
   }
 
-  private enter(room: string, state: GameState) {
-    this.scene.restart({ room, state } satisfies RoomSceneData);
+  private newWorld(room: string): World {
+    return new World(room in game.rooms ? room : TITLE_ROOM, newGame(), {
+      playSound: (name) => this.sound.play(name, { volume: game.sounds[name]!.volume }),
+    });
+  }
+
+  private enter(world: World) {
+    this.scene.restart({ world } satisfies RoomSceneData);
   }
 
   override update(_time: number, delta: number) {
@@ -84,8 +107,9 @@ export class RoomScene extends Phaser.Scene {
     while (this.elapsed >= STEP_MS) {
       this.elapsed -= STEP_MS;
       this.world.step(this.readInput());
-      if (this.world.restartRequested) {
-        this.enter(this.roomName, this.state);
+      this.restartPressed = this.anyKeyPressed = false;
+      if (this.world.exit) {
+        this.enter(this.world.next());
         return;
       }
     }
@@ -104,6 +128,8 @@ export class RoomScene extends Phaser.Scene {
       fire: pointer.leftButtonDown(),
       aimX: this.world.camera.x + pointer.x / zoom,
       aimY: this.world.camera.y + pointer.y / zoom,
+      restartPressed: this.restartPressed,
+      anyKeyPressed: this.anyKeyPressed,
     };
   }
 
@@ -117,6 +143,7 @@ export class RoomScene extends Phaser.Scene {
       this.images.delete(entity);
     }
     for (const entity of alive) this.drawEntity(entity);
+    this.drawMessages();
     if (this.boxes.visible) this.drawBoxes();
   }
 
@@ -139,6 +166,23 @@ export class RoomScene extends Phaser.Scene {
       .setAngle(-entity.angle) // GameMaker turns counter-clockwise
       .setTint(tint);
     if (tint === WHITE) image.clearTint();
+  }
+
+  /** The original can stack several messages on top of each other, which only darkens the box. */
+  private drawMessages() {
+    const messages = this.world.entities.filter((e) => e instanceof Message);
+    if (messages.length === (this.messages?.length ?? 0) / 2) return;
+    this.messages?.destroy();
+    this.messages = this.add.container(0, 0).setDepth(-messages[0]!.depth);
+    for (const { x, y, text } of messages) {
+      const label = this.add.bitmapText(x, 0, 'fScore', text.trimEnd()).setOrigin(0.5, 0).setCenterAlign();
+      label.setY(y - label.height - MESSAGE_BORDER);
+      const box = this.add.graphics().fillStyle(0x000000, 0.5);
+      const width = label.width + 2 * MESSAGE_BORDER;
+      const height = label.height + 2 * MESSAGE_BORDER;
+      box.fillRoundedRect(x - width / 2, y - height, width, height, 7.5);
+      this.messages.add([box, label]);
+    }
   }
 
   private drawBoxes() {

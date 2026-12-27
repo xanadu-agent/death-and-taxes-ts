@@ -50,7 +50,7 @@ function nameOf(id: string): string | null {
   return name;
 }
 
-const data: GameData = { roomOrder: [], sprites: {}, objects: {}, tilesets: {}, sounds: {}, rooms: {} };
+const data: GameData = { roomOrder: [], sprites: {}, objects: {}, tilesets: {}, fonts: [], sounds: {}, rooms: {} };
 
 // Sprites: one horizontal strip per sprite.
 mkdirSync(join(assets, 'sprites'), { recursive: true });
@@ -87,6 +87,26 @@ for (const o of yyObjects) {
 for (const t of yyTilesets) {
   requireThat(!t.tilexoff && !t.tileyoff && !t.tilehsep && !t.tilevsep, `${t.name}: tile spacing is not supported`);
   data.tilesets[t.name] = { image: nameOf(t.spriteId)!, tileWidth: t.tilewidth, tileHeight: t.tileheight };
+}
+
+// Fonts: GameMaker's own glyph images, described in the BMFont format Phaser reads. The game needs no
+// installed fonts this way. Kerning is left out because the original doesn't apply it either.
+mkdirSync(join(assets, 'fonts'), { recursive: true });
+for (const f of readAll('fonts')) {
+  copyFileSync(join(project, 'fonts', f.name, `${f.name}.png`), join(assets, 'fonts', `${f.name}.png`));
+  const glyphs: Yy[] = f.glyphs.map((g: Yy) => g.Value);
+  const lineHeight = Math.max(...glyphs.map((g) => g.h));
+  const chars = glyphs.map(
+    (g) =>
+      `<char id="${g.character}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" ` +
+      `xoffset="${g.offset}" yoffset="0" xadvance="${g.shift}" page="0"/>`,
+  );
+  writeFileSync(
+    join(assets, 'fonts', `${f.name}.xml`),
+    `<?xml version="1.0"?>\n<font>\n<info face="${f.name}" size="${lineHeight}"/>\n` +
+      `<common lineHeight="${lineHeight}"/>\n<chars count="${chars.length}">\n${chars.join('\n')}\n</chars>\n</font>\n`,
+  );
+  data.fonts.push(f.name);
 }
 
 // Sounds: volumes from the project, compressed audio from the HTML5 export.

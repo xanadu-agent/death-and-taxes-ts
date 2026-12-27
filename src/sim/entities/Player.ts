@@ -1,3 +1,4 @@
+import { NO_INPUT, type Input } from '../input.ts';
 import type { Entity } from './Entity.ts';
 import { WHITE } from './Entity.ts';
 import { Walker } from './Walker.ts';
@@ -21,8 +22,16 @@ const RESTART_DELAY = 60;
  */
 export class Player extends Walker {
   state: PlayerState = 'moving';
+  /** Turned off at the level exit. The last input then stays in effect, so the player keeps running. */
+  hasControl = true;
+  private input: Input = NO_INPUT;
+  private jumpReleased = false;
 
   override onStep() {
+    if (this.hasControl) {
+      this.input = this.world.input;
+      this.jumpReleased = this.world.jumpReleased;
+    }
     switch (this.state) {
       case 'moving':
         return this.stepMoving();
@@ -42,7 +51,7 @@ export class Player extends Walker {
   }
 
   override onAlarm() {
-    this.world.requestRestart();
+    this.world.goTo(this.world.roomName);
   }
 
   override onCollision(other: Entity) {
@@ -83,7 +92,7 @@ export class Player extends Walker {
   }
 
   private stepMoving() {
-    const { input, jumpReleased } = this.world;
+    const { input, jumpReleased } = this;
     this.sprite = this.xspd === 0 ? 'sPlayer_idle' : 'sPlayer_walk';
 
     if (!this.hitsSolid(this.x, this.y + 1)) {
@@ -133,7 +142,7 @@ export class Player extends Walker {
   }
 
   private stepLedgeGrab() {
-    const { input } = this.world;
+    const { input } = this;
     if (input.down) this.state = 'moving';
     if (input.jump) {
       this.state = 'moving';
