@@ -1,19 +1,29 @@
 import Phaser from 'phaser';
 import { game } from '../data/index.ts';
 import type { InstanceData, LayerData } from '../data/types.ts';
+import { FollowCamera } from '../sim/FollowCamera.ts';
+import { Player, STEPS_PER_SECOND } from '../sim/Player.ts';
+import { instancesOf, solidsOf } from '../sim/room.ts';
 
-const PAN_SPEED = 600; // pixels per second
+const STEP_MS = 1000 / STEPS_PER_SECOND;
+/** After a long pause (e.g. a hidden tab), skip time instead of catching up. */
+const MAX_STEPS_PER_FRAME = 5;
 
 /**
- * Draws a converted room exactly as placed in GameMaker. Nothing moves yet.
+ * Draws a room and runs the player in it. Everything else stands still for now.
  *
- * Keys: 1-4 switch room, arrows pan, H shows collision boxes and invisible objects.
+ * Keys: A/D move, space jumps, S lets go of a ledge.
+ * For development: 1-4 switch room, H shows collision boxes and invisible objects,
  * `?room=rTwo` opens a room directly, and `&boxes` starts with the boxes shown.
  */
 export class RoomScene extends Phaser.Scene {
   private roomName = '';
   private boxes!: Phaser.GameObjects.Graphics;
-  private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
+  private keys!: Record<'left' | 'right' | 'down' | 'jump', Phaser.Input.Keyboard.Key>;
+  private player: Player | null = null;
+  private playerImage: Phaser.GameObjects.Image | null = null;
+  private view!: FollowCamera;
+  private elapsed = 0;
 
   constructor() {
     super('room');
@@ -28,22 +38,33 @@ export class RoomScene extends Phaser.Scene {
     for (const [name, s] of Object.entries(game.sprites)) {
       this.load.spritesheet(name, `assets/sprites/${name}.png`, { frameWidth: s.width, frameHeight: s.height });
     }
+    for (const name of Object.keys(game.sounds)) {
+      this.load.audio(name, [`assets/sounds/${name}.ogg`, `assets/sounds/${name}.mp3`]);
+    }
   }
 
   create() {
     const room = game.rooms[this.roomName]!;
+    this.playerImage = null;
     this.boxes = this.add.graphics().setDepth(1);
     this.boxes.setVisible(new URLSearchParams(location.search).has('boxes'));
     for (const layer of room.layers) this.addLayer(layer);
 
-    const camera = this.cameras.main;
-    camera.setZoom(this.scale.width / room.view.width);
-    camera.setBounds(0, 0, room.width, room.height);
-    const followed = this.instances().find((i) => i.object === room.view.follow);
-    camera.centerOn(followed?.x ?? 0, followed?.y ?? 0);
+    this.elapsed = 0;
+    this.view = new FollowCamera(room);
+    const start = instancesOf(room, 'oPlayer')[0];
+    this.player = start
+      ? new Player(start.x, start.y, solidsOf(room), (name) =>
+          this.sound.play(name, { volume: game.sounds[name]!.volume }),
+        )
+      : null;
+    if (this.player) this.view.step(this.player.x, this.player.y);
+
+    // Zoom around the top left corner, so scrollX and scrollY are the view's position.
+    this.cameras.main.setOrigin(0, 0).setZoom(this.scale.width / room.view.width);
 
     const keyboard = this.input.keyboard!;
-    this.cursors = keyboard.createCursorKeys();
+    this.keys = keyboard.addKeys({ left: 'A', right: 'D', down: 'S', jump: 'SPACE' }) as typeof this.keys;
     keyboard.on('keydown-H', () => this.boxes.setVisible(!this.boxes.visible));
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, i) => {
       keyboard.on(`keydown-${key}`, () => this.scene.restart({ room: game.roomOrder[i] }));
@@ -51,14 +72,32 @@ export class RoomScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number) {
-    const step = (PAN_SPEED * delta) / 1000;
-    const { left, right, up, down } = this.cursors;
-    this.cameras.main.scrollX += (Number(right.isDown) - Number(left.isDown)) * step;
-    this.cameras.main.scrollY += (Number(down.isDown) - Number(up.isDown)) * step;
+    // Fixed steps, so the game runs at the same speed on every monitor.
+    this.elapsed = Math.min(this.elapsed + delta, STEP_MS * MAX_STEPS_PER_FRAME);
+    while (this.elapsed >= STEP_MS) {
+      this.elapsed -= STEP_MS;
+      this.step();
+    }
+    this.draw();
   }
 
-  private instances(): InstanceData[] {
-    return game.rooms[this.roomName]!.layers.flatMap((l) => (l.type === 'instances' ? l.instances : []));
+  private step() {
+    if (!this.player) return;
+    const { left, right, down, jump } = this.keys;
+    this.player.step({ left: left.isDown, right: right.isDown, down: down.isDown, jump: jump.isDown });
+    this.view.step(this.player.x, this.player.y);
+  }
+
+  private draw() {
+    this.cameras.main.setScroll(this.view.x, this.view.y);
+    if (!this.player || !this.playerImage) return;
+    const { x, y, sprite, frame, facing } = this.player;
+    const { frames, originX, originY, width, height } = game.sprites[sprite]!;
+    this.playerImage
+      .setTexture(sprite, Math.floor(frame) % frames)
+      .setOrigin(originX / width, originY / height)
+      .setPosition(x, y)
+      .setScale(facing, 1);
   }
 
   private addLayer(layer: LayerData) {
@@ -90,11 +129,15 @@ export class RoomScene extends Phaser.Scene {
     const { originX, originY, width, height, bbox } = game.sprites[sprite]!;
 
     if (visible) {
-      this.add
+      const image = this.add
         .image(x, y, sprite, 0)
         .setOrigin(originX / width, originY / height)
         .setScale(scaleX, scaleY)
         .setDepth(depth);
+      if (object === 'oPlayer') {
+        this.playerImage = image;
+        return; // moves, so it has no fixed box
+      }
     }
     this.boxes.lineStyle(1, visible ? 0xffff00 : 0xff0000).strokeRect(
       x + (bbox.left - originX) * scaleX,
