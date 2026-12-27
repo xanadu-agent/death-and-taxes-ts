@@ -26,7 +26,8 @@ test.each(files)('%s', (file) => {
   let sounds: string[] = [];
   const everything = Object.keys(ENTITY_CLASSES);
   const objects = only ?? (sameRoom ? everything.filter((o) => o !== 'oLevelChange') : everything);
-  let world = new World(room, state, { random, playSound: (name) => sounds.push(name), only: objects });
+  // Replay with the health of the original game, so the recordings still match (see enemies.test.ts).
+  let world = new World(room, state, { random, playSound: (name) => sounds.push(name), only: objects, originalHealth: true });
   let [aimX, aimY] = [0, 0];
 
   for (let step = 0; step < keys.length; step++) {
