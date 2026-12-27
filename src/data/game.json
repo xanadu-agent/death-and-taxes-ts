@@ -1,0 +1,1648 @@
+{
+  "roomOrder": [
+    "rTitle",
+    "rOne",
+    "rTwo",
+    "rEnd"
+  ],
+  "sprites": {
+    "sBullet": {
+      "width": 36,
+      "height": 18,
+      "originX": 18,
+      "originY": 9,
+      "bbox": {
+        "left": 8,
+        "top": 0,
+        "right": 30,
+        "bottom": 17
+      },
+      "frames": 2,
+      "fps": 60
+    },
+    "sChest": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 5,
+        "top": 4,
+        "right": 40,
+        "bottom": 45
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sCoin": {
+      "width": 24,
+      "height": 24,
+      "originX": 12,
+      "originY": 12,
+      "bbox": {
+        "left": 2,
+        "top": 2,
+        "right": 21,
+        "bottom": 20
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sDeath": {
+      "width": 24,
+      "height": 24,
+      "originX": 12,
+      "originY": 12,
+      "bbox": {
+        "left": 0,
+        "top": 1,
+        "right": 23,
+        "bottom": 20
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sGun": {
+      "width": 28,
+      "height": 9,
+      "originX": 9,
+      "originY": 4,
+      "bbox": {
+        "left": 0,
+        "top": 0,
+        "right": 27,
+        "bottom": 8
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sLife": {
+      "width": 24,
+      "height": 24,
+      "originX": 12,
+      "originY": 12,
+      "bbox": {
+        "left": 0,
+        "top": 2,
+        "right": 23,
+        "bottom": 21
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sParticle": {
+      "width": 8,
+      "height": 8,
+      "originX": 4,
+      "originY": 4,
+      "bbox": {
+        "left": 1,
+        "top": 1,
+        "right": 6,
+        "bottom": 6
+      },
+      "frames": 4,
+      "fps": 30
+    },
+    "sPit": {
+      "width": 32,
+      "height": 32,
+      "originX": 0,
+      "originY": 0,
+      "bbox": {
+        "left": 0,
+        "top": 7,
+        "right": 31,
+        "bottom": 31
+      },
+      "frames": 2,
+      "fps": 3
+    },
+    "sPlayer_hurt": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 13,
+        "top": 3,
+        "right": 41,
+        "bottom": 45
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sPlayer_idle": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 13,
+        "top": 1,
+        "right": 35,
+        "bottom": 45
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sPlayer_jump": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 13,
+        "top": 1,
+        "right": 35,
+        "bottom": 45
+      },
+      "frames": 2,
+      "fps": 15
+    },
+    "sPlayer_ledge_grab": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 10,
+        "top": 1,
+        "right": 36,
+        "bottom": 42
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sPlayer_walk": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 13,
+        "top": 1,
+        "right": 39,
+        "bottom": 45
+      },
+      "frames": 4,
+      "fps": 15
+    },
+    "sSolid": {
+      "width": 32,
+      "height": 32,
+      "originX": 0,
+      "originY": 0,
+      "bbox": {
+        "left": 0,
+        "top": 0,
+        "right": 31,
+        "bottom": 31
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sTitlebg": {
+      "width": 480,
+      "height": 270,
+      "originX": 240,
+      "originY": 135,
+      "bbox": {
+        "left": 0,
+        "top": 0,
+        "right": 479,
+        "bottom": 269
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sTrigger": {
+      "width": 32,
+      "height": 32,
+      "originX": 0,
+      "originY": 0,
+      "bbox": {
+        "left": 0,
+        "top": 0,
+        "right": 31,
+        "bottom": 31
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sWalls": {
+      "width": 256,
+      "height": 192,
+      "originX": 128,
+      "originY": 96,
+      "bbox": {
+        "left": 0,
+        "top": 0,
+        "right": 255,
+        "bottom": 191
+      },
+      "frames": 1,
+      "fps": 15
+    },
+    "sZdog": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 1,
+        "top": 12,
+        "right": 44,
+        "bottom": 45
+      },
+      "frames": 5,
+      "fps": 15
+    },
+    "sZombie": {
+      "width": 48,
+      "height": 48,
+      "originX": 24,
+      "originY": 24,
+      "bbox": {
+        "left": 15,
+        "top": 5,
+        "right": 37,
+        "bottom": 45
+      },
+      "frames": 2,
+      "fps": 2.5
+    }
+  },
+  "objects": {
+    "oBullet": {
+      "sprite": "sBullet",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oChest": {
+      "sprite": "sChest",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oCoin": {
+      "sprite": "sCoin",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oEnemy_parent": {
+      "sprite": null,
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oGun": {
+      "sprite": "sGun",
+      "parent": null,
+      "visible": true,
+      "persistent": true
+    },
+    "oLevelChange": {
+      "sprite": "sTrigger",
+      "parent": null,
+      "visible": false,
+      "persistent": false
+    },
+    "oParticle": {
+      "sprite": "sParticle",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oPit": {
+      "sprite": "sPit",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oPlayer": {
+      "sprite": "sPlayer_idle",
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oPlayerStats": {
+      "sprite": null,
+      "parent": null,
+      "visible": true,
+      "persistent": true
+    },
+    "oSolid": {
+      "sprite": "sSolid",
+      "parent": null,
+      "visible": false,
+      "persistent": false
+    },
+    "oText": {
+      "sprite": null,
+      "parent": null,
+      "visible": true,
+      "persistent": false
+    },
+    "oTransition": {
+      "sprite": null,
+      "parent": null,
+      "visible": true,
+      "persistent": true
+    },
+    "oZdog": {
+      "sprite": "sZdog",
+      "parent": "oEnemy_parent",
+      "visible": true,
+      "persistent": false
+    },
+    "oZombie": {
+      "sprite": "sZombie",
+      "parent": "oEnemy_parent",
+      "visible": true,
+      "persistent": false
+    }
+  },
+  "tilesets": {
+    "tWalls": {
+      "image": "sWalls",
+      "tileWidth": 32,
+      "tileHeight": 32
+    }
+  },
+  "sounds": {
+    "aCoin": {
+      "volume": 1
+    },
+    "aCoin_explode": {
+      "volume": 0.33
+    },
+    "aGun_pickup": {
+      "volume": 0.39
+    },
+    "aHurt": {
+      "volume": 0.56
+    },
+    "aJump": {
+      "volume": 0.41
+    },
+    "aMusic": {
+      "volume": 0.2
+    },
+    "aShot": {
+      "volume": 0.11
+    },
+    "aStep": {
+      "volume": 1
+    },
+    "aZdog": {
+      "volume": 0.6
+    },
+    "aZombie": {
+      "volume": 1
+    },
+    "aZombie_explode": {
+      "volume": 0.44
+    }
+  },
+  "rooms": {
+    "rEnd": {
+      "width": 960,
+      "height": 540,
+      "view": {
+        "width": 960,
+        "height": 540,
+        "follow": "oPlayer",
+        "borderX": 240,
+        "borderY": 150
+      },
+      "layers": [
+        {
+          "type": "instances",
+          "name": "Bullets",
+          "depth": 0,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Gun",
+          "depth": 100,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Player",
+          "depth": 200,
+          "instances": [
+            {
+              "object": "oPlayer",
+              "x": 32,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 0
+            },
+            {
+              "object": "oTransition",
+              "x": 32,
+              "y": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 1
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Enemies",
+          "depth": 300,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Coins",
+          "depth": 400,
+          "instances": [
+            {
+              "object": "oChest",
+              "x": 898,
+              "y": 266,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 2
+            },
+            {
+              "object": "oCoin",
+              "x": 796,
+              "y": 236,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 3
+            },
+            {
+              "object": "oCoin",
+              "x": 780,
+              "y": 252,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 4
+            },
+            {
+              "object": "oCoin",
+              "x": 764,
+              "y": 268,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 5
+            },
+            {
+              "object": "oCoin",
+              "x": 780,
+              "y": 220,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 6
+            },
+            {
+              "object": "oCoin",
+              "x": 764,
+              "y": 204,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 7
+            },
+            {
+              "object": "oCoin",
+              "x": 748,
+              "y": 236,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 8
+            },
+            {
+              "object": "oCoin",
+              "x": 716,
+              "y": 236,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 9
+            },
+            {
+              "object": "oCoin",
+              "x": 684,
+              "y": 236,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 10
+            },
+            {
+              "object": "oCoin",
+              "x": 652,
+              "y": 236,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 11
+            },
+            {
+              "object": "oCoin",
+              "x": 640,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 12
+            },
+            {
+              "object": "oCoin",
+              "x": 608,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 13
+            },
+            {
+              "object": "oCoin",
+              "x": 576,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 14
+            },
+            {
+              "object": "oCoin",
+              "x": 512,
+              "y": 320,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 15
+            },
+            {
+              "object": "oCoin",
+              "x": 480,
+              "y": 320,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 16
+            },
+            {
+              "object": "oCoin",
+              "x": 448,
+              "y": 320,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 17
+            },
+            {
+              "object": "oCoin",
+              "x": 384,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 18
+            },
+            {
+              "object": "oCoin",
+              "x": 352,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 19
+            },
+            {
+              "object": "oCoin",
+              "x": 320,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 20
+            },
+            {
+              "object": "oCoin",
+              "x": 288,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 21
+            },
+            {
+              "object": "oCoin",
+              "x": 256,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 22
+            },
+            {
+              "object": "oCoin",
+              "x": 224,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 23
+            },
+            {
+              "object": "oCoin",
+              "x": 192,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 24
+            },
+            {
+              "object": "oCoin",
+              "x": 416,
+              "y": 320,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 25
+            },
+            {
+              "object": "oCoin",
+              "x": 544,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 26
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Pit",
+          "depth": 500,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Solid",
+          "depth": 600,
+          "instances": [
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 384,
+              "scaleX": 14,
+              "scaleY": 1,
+              "order": 27
+            },
+            {
+              "object": "oSolid",
+              "x": 416,
+              "y": 352,
+              "scaleX": 5,
+              "scaleY": 1,
+              "order": 28
+            },
+            {
+              "object": "oSolid",
+              "x": 544,
+              "y": 320,
+              "scaleX": 5,
+              "scaleY": 1,
+              "order": 29
+            },
+            {
+              "object": "oSolid",
+              "x": 672,
+              "y": 288,
+              "scaleX": 9,
+              "scaleY": 1,
+              "order": 30
+            },
+            {
+              "object": "oSolid",
+              "x": 928,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 9,
+              "order": 31
+            },
+            {
+              "object": "oSolid",
+              "x": -12,
+              "y": 33,
+              "scaleX": 1,
+              "scaleY": 11,
+              "order": 32
+            }
+          ]
+        },
+        {
+          "type": "tiles",
+          "name": "Walls",
+          "depth": 700,
+          "tileset": "tWalls",
+          "columns": 30,
+          "rows": 17,
+          "tiles": [28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,20,20,20,20,20,20,20,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,20,20,20,1,47,47,47,47,47,47,47,47,0,0,0,0,0,0,0,0,0,0,0,0,0,34,20,20,20,1,47,47,47,47,47,47,47,47,47,47,47,47,20,20,20,20,20,20,20,20,20,20,20,20,20,1,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47]
+        },
+        {
+          "type": "background",
+          "name": "Background",
+          "depth": 800,
+          "color": 5560319
+        }
+      ]
+    },
+    "rOne": {
+      "width": 960,
+      "height": 540,
+      "view": {
+        "width": 960,
+        "height": 540,
+        "follow": "oPlayer",
+        "borderX": 240,
+        "borderY": 150
+      },
+      "layers": [
+        {
+          "type": "instances",
+          "name": "Bullets",
+          "depth": 0,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Gun",
+          "depth": 100,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Player",
+          "depth": 200,
+          "instances": [
+            {
+              "object": "oPlayer",
+              "x": 64,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 0
+            },
+            {
+              "object": "oTransition",
+              "x": 32,
+              "y": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 4
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Enemies",
+          "depth": 300,
+          "instances": [
+            {
+              "object": "oZombie",
+              "x": 469,
+              "y": 362,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 14
+            },
+            {
+              "object": "oSolid",
+              "x": -18,
+              "y": 216,
+              "scaleX": 1,
+              "scaleY": 2.21875,
+              "order": 15
+            },
+            {
+              "object": "oCoin",
+              "x": 113,
+              "y": 213,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 16
+            },
+            {
+              "object": "oSolid",
+              "x": 944,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 3.0625,
+              "order": 17
+            },
+            {
+              "object": "oZombie",
+              "x": 703,
+              "y": 362,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 18
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Coins",
+          "depth": 400,
+          "instances": [
+            {
+              "object": "oCoin",
+              "x": 352,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 6
+            },
+            {
+              "object": "oCoin",
+              "x": 448,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 7
+            },
+            {
+              "object": "oCoin",
+              "x": 576,
+              "y": 320,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 8
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Pit",
+          "depth": 500,
+          "instances": [
+            {
+              "object": "oPit",
+              "x": 512,
+              "y": 384,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 9
+            },
+            {
+              "object": "oPit",
+              "x": 544,
+              "y": 384,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 10
+            },
+            {
+              "object": "oPit",
+              "x": 576,
+              "y": 384,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 11
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Solid",
+          "depth": 600,
+          "instances": [
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 4,
+              "order": 1
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 416,
+              "scaleX": 30,
+              "scaleY": 1,
+              "order": 2
+            },
+            {
+              "object": "oSolid",
+              "x": 928,
+              "y": 32,
+              "scaleX": 1,
+              "scaleY": 8,
+              "order": 3
+            },
+            {
+              "object": "oLevelChange",
+              "x": 933,
+              "y": 289,
+              "scaleX": 1,
+              "scaleY": 3,
+              "order": 5,
+              "target": "rTwo"
+            },
+            {
+              "object": "oSolid",
+              "x": 32,
+              "y": 384,
+              "scaleX": 15,
+              "scaleY": 1,
+              "order": 12
+            },
+            {
+              "object": "oSolid",
+              "x": 608,
+              "y": 384,
+              "scaleX": 11,
+              "scaleY": 1,
+              "order": 13
+            }
+          ]
+        },
+        {
+          "type": "tiles",
+          "name": "Walls",
+          "depth": 700,
+          "tileset": "tWalls",
+          "columns": 30,
+          "rows": 17,
+          "tiles": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,20,20,20,20,20,20,20,20,20,20,20,20,20,20,36,0,0,0,34,20,20,20,20,20,20,20,20,20,20,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47]
+        },
+        {
+          "type": "background",
+          "name": "Background",
+          "depth": 800,
+          "color": 5560319
+        }
+      ]
+    },
+    "rTitle": {
+      "width": 480,
+      "height": 270,
+      "view": {
+        "width": 480,
+        "height": 270,
+        "follow": null,
+        "borderX": 32,
+        "borderY": 32
+      },
+      "layers": [
+        {
+          "type": "instances",
+          "name": "Instances",
+          "depth": 0,
+          "instances": [
+            {
+              "object": "oPlayerStats",
+              "x": 0,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 0
+            },
+            {
+              "object": "oCoin",
+              "x": 204,
+              "y": 172,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 1
+            },
+            {
+              "object": "oCoin",
+              "x": 236,
+              "y": 172,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 2
+            },
+            {
+              "object": "oCoin",
+              "x": 268,
+              "y": 172,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 3
+            }
+          ]
+        },
+        {
+          "type": "background",
+          "name": "Background",
+          "depth": 100,
+          "color": 5560319
+        }
+      ]
+    },
+    "rTwo": {
+      "width": 1344,
+      "height": 864,
+      "view": {
+        "width": 960,
+        "height": 540,
+        "follow": "oPlayer",
+        "borderX": 240,
+        "borderY": 150
+      },
+      "layers": [
+        {
+          "type": "instances",
+          "name": "Bullets",
+          "depth": 0,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Gun",
+          "depth": 100,
+          "instances": [
+            {
+              "object": "oGun",
+              "x": 1216,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 64
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Player",
+          "depth": 200,
+          "instances": [
+            {
+              "object": "oPlayer",
+              "x": 64,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 54
+            },
+            {
+              "object": "oTransition",
+              "x": 46,
+              "y": 19,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 65
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Enemies",
+          "depth": 300,
+          "instances": [
+            {
+              "object": "oZombie",
+              "x": 527,
+              "y": 682,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 58
+            },
+            {
+              "object": "oZdog",
+              "x": 1081,
+              "y": 778,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 59
+            },
+            {
+              "object": "oZdog",
+              "x": 1106,
+              "y": 490,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 60
+            },
+            {
+              "object": "oZombie",
+              "x": 598,
+              "y": 170,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 61
+            },
+            {
+              "object": "oZombie",
+              "x": 345,
+              "y": 394,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 62
+            },
+            {
+              "object": "oZdog",
+              "x": 910,
+              "y": 138,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 63
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Coins",
+          "depth": 400,
+          "instances": [
+            {
+              "object": "oCoin",
+              "x": 288,
+              "y": 672,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 38
+            },
+            {
+              "object": "oCoin",
+              "x": 960,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 39
+            },
+            {
+              "object": "oCoin",
+              "x": 992,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 40
+            },
+            {
+              "object": "oCoin",
+              "x": 1024,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 41
+            },
+            {
+              "object": "oCoin",
+              "x": 832,
+              "y": 608,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 42
+            },
+            {
+              "object": "oCoin",
+              "x": 1024,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 43
+            },
+            {
+              "object": "oCoin",
+              "x": 992,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 44
+            },
+            {
+              "object": "oCoin",
+              "x": 960,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 45
+            },
+            {
+              "object": "oCoin",
+              "x": 928,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 46
+            },
+            {
+              "object": "oCoin",
+              "x": 1056,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 47
+            },
+            {
+              "object": "oCoin",
+              "x": 64,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 48
+            },
+            {
+              "object": "oCoin",
+              "x": 224,
+              "y": 96,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 49
+            },
+            {
+              "object": "oCoin",
+              "x": 512,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 50
+            },
+            {
+              "object": "oCoin",
+              "x": 768,
+              "y": 128,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 51
+            },
+            {
+              "object": "oCoin",
+              "x": 800,
+              "y": 128,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 52
+            },
+            {
+              "object": "oCoin",
+              "x": 832,
+              "y": 128,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 53
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Pit",
+          "depth": 500,
+          "instances": [
+            {
+              "object": "oPit",
+              "x": 352,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 0
+            },
+            {
+              "object": "oPit",
+              "x": 384,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 1
+            },
+            {
+              "object": "oPit",
+              "x": 416,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 2
+            },
+            {
+              "object": "oPit",
+              "x": 448,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 3
+            },
+            {
+              "object": "oPit",
+              "x": 480,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 4
+            },
+            {
+              "object": "oPit",
+              "x": 512,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 5
+            },
+            {
+              "object": "oPit",
+              "x": 544,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 6
+            },
+            {
+              "object": "oPit",
+              "x": 576,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 7
+            },
+            {
+              "object": "oPit",
+              "x": 608,
+              "y": 800,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 8
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Solid",
+          "depth": 600,
+          "instances": [
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 800,
+              "scaleX": 11,
+              "scaleY": 1,
+              "order": 9
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 832,
+              "scaleX": 42,
+              "scaleY": 1,
+              "order": 10
+            },
+            {
+              "object": "oSolid",
+              "x": 320,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 11
+            },
+            {
+              "object": "oSolid",
+              "x": 640,
+              "y": 800,
+              "scaleX": 22,
+              "scaleY": 1,
+              "order": 12
+            },
+            {
+              "object": "oSolid",
+              "x": 416,
+              "y": 704,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 13
+            },
+            {
+              "object": "oSolid",
+              "x": 512,
+              "y": 704,
+              "scaleX": 4,
+              "scaleY": 1,
+              "order": 14
+            },
+            {
+              "object": "oSolid",
+              "x": 704,
+              "y": 672,
+              "scaleX": 2,
+              "scaleY": 1,
+              "order": 15
+            },
+            {
+              "object": "oSolid",
+              "x": 1184,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 16
+            },
+            {
+              "object": "oSolid",
+              "x": 1216,
+              "y": 736,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 17
+            },
+            {
+              "object": "oSolid",
+              "x": 1248,
+              "y": 704,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 18
+            },
+            {
+              "object": "oSolid",
+              "x": 1248,
+              "y": 672,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 19
+            },
+            {
+              "object": "oSolid",
+              "x": 1280,
+              "y": 640,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 20
+            },
+            {
+              "object": "oSolid",
+              "x": 1280,
+              "y": 672,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 21
+            },
+            {
+              "object": "oSolid",
+              "x": 1216,
+              "y": 768,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 22
+            },
+            {
+              "object": "oSolid",
+              "x": 1312,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 12,
+              "order": 23
+            },
+            {
+              "object": "oSolid",
+              "x": 32,
+              "y": 544,
+              "scaleX": 37,
+              "scaleY": 1,
+              "order": 24
+            },
+            {
+              "object": "oSolid",
+              "x": 32,
+              "y": 512,
+              "scaleX": 36,
+              "scaleY": 1,
+              "order": 25
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 22,
+              "order": 26
+            },
+            {
+              "object": "oSolid",
+              "x": 256,
+              "y": 160,
+              "scaleX": 4,
+              "scaleY": 1,
+              "order": 27
+            },
+            {
+              "object": "oSolid",
+              "x": 160,
+              "y": 192,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 28
+            },
+            {
+              "object": "oSolid",
+              "x": 128,
+              "y": 288,
+              "scaleX": 3,
+              "scaleY": 1,
+              "order": 29
+            },
+            {
+              "object": "oSolid",
+              "x": 256,
+              "y": 352,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 30
+            },
+            {
+              "object": "oSolid",
+              "x": 320,
+              "y": 416,
+              "scaleX": 3,
+              "scaleY": 1,
+              "order": 31
+            },
+            {
+              "object": "oSolid",
+              "x": 544,
+              "y": 192,
+              "scaleX": 25,
+              "scaleY": 1,
+              "order": 32
+            },
+            {
+              "object": "oSolid",
+              "x": 736,
+              "y": 160,
+              "scaleX": 19,
+              "scaleY": 1,
+              "order": 33
+            },
+            {
+              "object": "oSolid",
+              "x": 1216,
+              "y": 288,
+              "scaleX": 3,
+              "scaleY": 1,
+              "order": 34
+            },
+            {
+              "object": "oSolid",
+              "x": 1088,
+              "y": 256,
+              "scaleX": 4,
+              "scaleY": 1,
+              "order": 35
+            },
+            {
+              "object": "oSolid",
+              "x": 928,
+              "y": 224,
+              "scaleX": 5,
+              "scaleY": 1,
+              "order": 36
+            },
+            {
+              "object": "oSolid",
+              "x": 1312,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 2,
+              "order": 37
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 704,
+              "scaleX": 1,
+              "scaleY": 3,
+              "order": 55
+            },
+            {
+              "object": "oLevelChange",
+              "x": 1312,
+              "y": 64,
+              "scaleX": 1,
+              "scaleY": 3,
+              "order": 56,
+              "target": "rEnd"
+            },
+            {
+              "object": "oSolid",
+              "x": 1323,
+              "y": 64,
+              "scaleX": 1,
+              "scaleY": 3,
+              "order": 57
+            },
+            {
+              "object": "oSolid",
+              "x": 1280,
+              "y": 416,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 66
+            }
+          ]
+        },
+        {
+          "type": "tiles",
+          "name": "Walls",
+          "depth": 700,
+          "tileset": "tWalls",
+          "columns": 42,
+          "rows": 27,
+          "tiles": [24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0,0,0,0,20,20,20,20,0,0,0,0,0,0,0,0,0,0,0,34,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,24,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,20,20,20,20,20,20,1,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,47,47,47,47,47,47,47,47,47,47,47,47,47,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,47,47,47,47,47,47,47,47,24,0,0,0,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,47,47,47,8,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,24,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,24,0,0,0,0,0,0,0,0,0,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,9,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,2,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,36,0,0,0,0,16,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,2,36,0,0,0,16,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,1,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,1,47,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,20,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,47,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,1,47,47,0,0,0,0,0,0,0,0,0,0,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,1,47,47,47,20,20,20,20,20,20,20,20,20,20,3,0,0,0,0,0,0,0,0,0,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,1,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47]
+        },
+        {
+          "type": "background",
+          "name": "Background",
+          "depth": 800,
+          "color": 5560319
+        }
+      ]
+    }
+  }
+}

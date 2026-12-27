@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.mp3 binary
+*.ogg binary
+*.ico binary
+# Untouched GameMaker export: never normalise it
+ld43/** -text
