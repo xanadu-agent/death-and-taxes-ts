@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { RoomScene } from './scenes/RoomScene.ts';
 
-new Phaser.Game({
+const phaser = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: 960,
@@ -10,3 +10,6 @@ new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [RoomScene],
 });
+
+// For the browser console and automated checks
+if (import.meta.env.DEV) Object.assign(window, { phaser });
