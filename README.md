@@ -10,10 +10,11 @@ made in 48 hours with GameMaker Studio 2 for Ludum Dare 43. Built with Phaser an
 
 ## Layout
 
-- `src/` - the game. `src/data/game.json` is generated; don't edit it by hand.
-- `public/assets/` - sprite strips, fonts and sounds, also generated.
+- `src/` - the game. Rooms, sprites and objects are in `src/data/game.json`.
+- `public/assets/` - sprite strips, fonts and sounds.
 - `src/sim/` - game rules without Phaser, so they can be tested directly.
-- `tools/convert.ts` - converts the GameMaker project (`npm run convert -- <path>`, default `../Death-and-Taxes`).
+- `tools/convert.ts` - created `game.json` and the assets from the GameMaker project. Running it again
+  (`npm run convert -- <path>`, default `../Death-and-Taxes`) overwrites any later changes to them.
 - `tools/record-original.ts` - plays scripted input in the original game and records every object
   (`npm run record`, needs Google Chrome).
 - `test/` - checks the port against those recordings, and the converted data against GameMaker's own compiled output.
@@ -28,4 +29,4 @@ With the development server, `1`-`4` start a new game in that room, `H` shows co
 
 ## Status
 
-The whole game is ported.
+The whole game is ported. The tag `migration-complete` marks that version. Coding agents: see `AGENTS.md`.
