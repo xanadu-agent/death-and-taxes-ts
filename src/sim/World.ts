@@ -47,6 +47,8 @@ export interface WorldOptions {
   playSound?: (name: string) => void;
   /** Only create these objects (for tests). */
   only?: string[];
+  /** Replaying a recording: enemies keep the health they had in the original game. */
+  originalHealth?: boolean;
 }
 
 /**
@@ -61,6 +63,8 @@ export class World {
   readonly playSound: (name: string) => void;
   readonly solids: readonly Box[];
   readonly camera: FollowCamera;
+  /** Whether enemies keep the health they had in the original game (recording replays only). */
+  readonly originalHealth: boolean;
   player: Player | null = null;
   input: Input = NO_INPUT;
   jumpReleased = false;
@@ -78,6 +82,7 @@ export class World {
   constructor(roomName: string, state: GameState, options: WorldOptions = {}) {
     this.roomName = roomName;
     this.options = options;
+    this.originalHealth = options.originalHealth ?? false;
     this.room = game.rooms[roomName]!;
     this.state = state;
     this.random = options.random ?? new Random();

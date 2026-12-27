@@ -31,7 +31,8 @@ export abstract class Enemy extends Walker {
 
 /** Walks back and forth, turning at walls and edges. */
 export class Zombie extends Enemy {
-  hp = 3;
+  /** Three shots in the game; recordings replay with the four the original took. */
+  hp = this.world.originalHealth ? 3 : 2;
   private heading = 1;
 
   override onCreate() {
