@@ -47,6 +47,8 @@ export interface WorldOptions {
   playSound?: (name: string) => void;
   /** Only create these objects (for tests). */
   only?: string[];
+  /** Give enemies the health they had in the original game, as the recordings replay with. */
+  originalHealth?: boolean;
 }
 
 /**
@@ -66,7 +68,7 @@ export class World {
   jumpReleased = false;
   /** Set when the room is over: replace this World with next(). */
   exit: { room: string; newGame: boolean } | null = null;
-  private readonly options: WorldOptions;
+  readonly options: WorldOptions;
 
   /** Sorted by depth, front first. New instances wait at the end until settle(). */
   entities: Entity[] = [];

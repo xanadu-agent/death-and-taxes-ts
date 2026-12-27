@@ -1,4 +1,5 @@
 import type { Box } from '../collision.ts';
+import type { World } from '../World.ts';
 import type { Entity } from './Entity.ts';
 import { burst, GREEN } from './Particle.ts';
 import { Walker } from './Walker.ts';
@@ -31,8 +32,14 @@ export abstract class Enemy extends Walker {
 
 /** Walks back and forth, turning at walls and edges. */
 export class Zombie extends Enemy {
-  hp = 3;
+  /** Dies from the third shot. The original took four, and the recordings replay with that. */
+  hp = 2;
   private heading = 1;
+
+  constructor(world: World, object: string, x: number, y: number, depth: number) {
+    super(world, object, x, y, depth);
+    if (world.options.originalHealth) this.hp = 3;
+  }
 
   override onCreate() {
     this.heading = this.world.random.below(2) < 1 ? 1 : -1;
