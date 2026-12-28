@@ -35,11 +35,12 @@ describe('sprites', () => {
 });
 
 describe('rooms', () => {
-  test('all four rooms are present', () => {
-    expect([...rooms.keys()].sort()).toEqual(Object.keys(game.rooms).sort());
+  test('every original room is present', () => {
+    // Rooms added after the migration (rThree) have no counterpart in the export.
+    expect(Object.keys(game.rooms)).toEqual(expect.arrayContaining([...rooms.keys()]));
   });
 
-  test.each(Object.keys(game.rooms))('%s', (name) => {
+  test.each(Object.keys(game.rooms).filter((n) => rooms.has(n)))('%s', (name) => {
     const e = rooms.get(name);
     const r = game.rooms[name]!;
     expect([r.width, r.height]).toEqual([e.width, e.height]);

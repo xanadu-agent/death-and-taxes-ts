@@ -3,6 +3,7 @@
     "rTitle",
     "rOne",
     "rTwo",
+    "rThree",
     "rEnd"
   ],
   "sprites": {
@@ -978,6 +979,354 @@
         }
       ]
     },
+    "rThree": {
+      "width": 1344,
+      "height": 544,
+      "view": {
+        "width": 960,
+        "height": 540,
+        "follow": "oPlayer",
+        "borderX": 240,
+        "borderY": 150
+      },
+      "layers": [
+        {
+          "type": "instances",
+          "name": "Bullets",
+          "depth": 0,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Gun",
+          "depth": 100,
+          "instances": []
+        },
+        {
+          "type": "instances",
+          "name": "Player",
+          "depth": 200,
+          "instances": [
+            {
+              "object": "oPlayer",
+              "x": 64,
+              "y": 448,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 0
+            },
+            {
+              "object": "oTransition",
+              "x": 32,
+              "y": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 1
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Enemies",
+          "depth": 300,
+          "instances": [
+            {
+              "object": "oZombie",
+              "x": 590,
+              "y": 458,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 30
+            },
+            {
+              "object": "oZdog",
+              "x": 950,
+              "y": 458,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 31
+            },
+            {
+              "object": "oZombie",
+              "x": 1200,
+              "y": 458,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 32
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Coins",
+          "depth": 400,
+          "instances": [
+            {
+              "object": "oCoin",
+              "x": 160,
+              "y": 445,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 17
+            },
+            {
+              "object": "oCoin",
+              "x": 232,
+              "y": 445,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 18
+            },
+            {
+              "object": "oCoin",
+              "x": 408,
+              "y": 410,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 19
+            },
+            {
+              "object": "oCoin",
+              "x": 440,
+              "y": 385,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 20
+            },
+            {
+              "object": "oCoin",
+              "x": 472,
+              "y": 385,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 21
+            },
+            {
+              "object": "oCoin",
+              "x": 728,
+              "y": 410,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 22
+            },
+            {
+              "object": "oCoin",
+              "x": 760,
+              "y": 385,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 23
+            },
+            {
+              "object": "oCoin",
+              "x": 792,
+              "y": 385,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 24
+            },
+            {
+              "object": "oCoin",
+              "x": 1040,
+              "y": 410,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 25
+            },
+            {
+              "object": "oCoin",
+              "x": 1064,
+              "y": 392,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 26
+            },
+            {
+              "object": "oCoin",
+              "x": 590,
+              "y": 410,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 27
+            },
+            {
+              "object": "oCoin",
+              "x": 950,
+              "y": 410,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 28
+            },
+            {
+              "object": "oCoin",
+              "x": 1264,
+              "y": 445,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 29
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Pit",
+          "depth": 500,
+          "instances": [
+            {
+              "object": "oPit",
+              "x": 384,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 9
+            },
+            {
+              "object": "oPit",
+              "x": 416,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 10
+            },
+            {
+              "object": "oPit",
+              "x": 448,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 11
+            },
+            {
+              "object": "oPit",
+              "x": 704,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 12
+            },
+            {
+              "object": "oPit",
+              "x": 736,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 13
+            },
+            {
+              "object": "oPit",
+              "x": 768,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 14
+            },
+            {
+              "object": "oPit",
+              "x": 1024,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 15
+            },
+            {
+              "object": "oPit",
+              "x": 1056,
+              "y": 480,
+              "scaleX": 1,
+              "scaleY": 1,
+              "order": 16
+            }
+          ]
+        },
+        {
+          "type": "instances",
+          "name": "Solid",
+          "depth": 600,
+          "instances": [
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 480,
+              "scaleX": 12,
+              "scaleY": 1,
+              "order": 2
+            },
+            {
+              "object": "oSolid",
+              "x": 480,
+              "y": 480,
+              "scaleX": 7,
+              "scaleY": 1,
+              "order": 3
+            },
+            {
+              "object": "oSolid",
+              "x": 800,
+              "y": 480,
+              "scaleX": 7,
+              "scaleY": 1,
+              "order": 4
+            },
+            {
+              "object": "oSolid",
+              "x": 1088,
+              "y": 480,
+              "scaleX": 8,
+              "scaleY": 1,
+              "order": 5
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 512,
+              "scaleX": 42,
+              "scaleY": 1,
+              "order": 6
+            },
+            {
+              "object": "oSolid",
+              "x": 0,
+              "y": 288,
+              "scaleX": 1,
+              "scaleY": 7,
+              "order": 7
+            },
+            {
+              "object": "oLevelChange",
+              "x": 1312,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 15,
+              "order": 8,
+              "target": "rEnd"
+            },
+            {
+              "object": "oSolid",
+              "x": 1323,
+              "y": 0,
+              "scaleX": 1,
+              "scaleY": 15,
+              "order": 33
+            }
+          ]
+        },
+        {
+          "type": "tiles",
+          "name": "Walls",
+          "depth": 700,
+          "tileset": "tWalls",
+          "columns": 42,
+          "rows": 17,
+          "tiles": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,20,20,20,20,20,20,20,20,20,20,20,0,0,0,20,20,20,20,20,20,20,0,0,0,20,20,20,20,20,20,20,0,0,20,20,20,20,20,20,20,20,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47]
+        },
+        {
+          "type": "background",
+          "name": "Background",
+          "depth": 800,
+          "color": 5560319
+        }
+      ]
+    },
     "rTitle": {
       "width": 480,
       "height": 270,
@@ -1612,7 +1961,7 @@
               "scaleX": 1,
               "scaleY": 3,
               "order": 56,
-              "target": "rEnd"
+              "target": "rThree"
             },
             {
               "object": "oSolid",
