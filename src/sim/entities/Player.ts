@@ -81,7 +81,9 @@ export class Player extends Walker {
   }
 
   private takeDamage(source: Entity) {
-    if (this.state === 'hurt') return;
+    // No damage once the exit transition has started: an enemy still touching the player would
+    // otherwise hit again on every step of the ~51-step close.
+    if (this.state === 'hurt' || this.world.transitionStarted) return;
     this.state = 'hurt';
     this.world.playSound('aHurt');
     this.tint = HURT_TINT;

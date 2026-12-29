@@ -16,17 +16,27 @@ const PIT_LEFTS = [384, 704, 1024];
 /** Only these placed objects: without enemies the bot run below is deterministic. */
 const NO_ENEMIES = ['oPlayer', 'oPit', 'oCoin', 'oLevelChange', 'oTransition'];
 
-/** Holds right and jumps shortly before each pit, like a player would. */
-function run(world: World, maxSteps: number) {
+/**
+ * Holds right, jumping shortly before each pit and over any enemy close ahead, like a player would.
+ * Returns the hearts at the step the exit trigger takes control away, or null if the exit never
+ * fires.
+ */
+function run(world: World, maxSteps: number): number | null {
   let holdingJump = false;
+  let hpAtExit: number | null = null;
   for (let step = 0; step < maxSteps && !world.exit; step++) {
     const player = world.player!;
     const grounded = player.state === 'moving' && player.yspd === 0 && player.hitsSolid(player.x, player.y + 1);
     const nearPit = PIT_LEFTS.some((left) => player.x >= left - 20 && player.x < left + 11);
+    const enemyAhead = world.entities.some(
+      (e) => (e.object === 'oZombie' || e.object === 'oZdog') && !e.dead && e.x > player.x && e.x - player.x < 80,
+    );
     // Keep jump held until the rise slows, or the jump is cut short.
-    holdingJump = (grounded && nearPit) || (holdingJump && player.yspd < -6);
+    holdingJump = (grounded && (nearPit || enemyAhead)) || (holdingJump && player.yspd < -6);
     world.step({ ...NO_INPUT, right: true, jump: holdingJump });
+    if (hpAtExit === null && !player.hasControl) hpAtExit = world.state.hp;
   }
+  return hpAtExit;
 }
 
 const exitTarget = (room: string): string =>
@@ -65,3 +75,15 @@ test('falling into a pit costs one heart and throws the player back out', () => 
   expect(world.player!.state).toBe('moving');
   expect(world.state.hp).toBe(2);
 });
+
+test('an enemy at the exit cannot drain hearts while the transition runs', () => {
+  // On some seeds the last zombie is still touching the player when the exit trigger fires. The
+  // bars take ~51 steps to close; without the transition guard the zombie hits again on every one
+  // of them and the hearts run down to -10.
+  for (let seed = 1; seed <= 100; seed++) {
+    const world = new World('rThree', newGame(), { random: new Random(seededRandom(seed)) });
+    const hpAtExit = run(world, 1500);
+    expect(world.exit?.room, `seed ${seed}`).toBe('rEnd');
+    expect(world.state.hp, `seed ${seed}`).toBe(hpAtExit);
+  }
+}, 60000);
