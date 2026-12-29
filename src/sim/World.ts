@@ -70,6 +70,8 @@ export class World {
   jumpReleased = false;
   /** Set when the room is over: replace this World with next(). */
   exit: { room: string; newGame: boolean } | null = null;
+  /** Set once a transition has started. The player takes no more damage while it runs. */
+  transitionStarted = false;
   private readonly options: WorldOptions;
 
   /** Sorted by depth, front first. New instances wait at the end until settle(). */
@@ -148,6 +150,7 @@ export class World {
 
   /** Port of the SlideTransition script. */
   startTransition(mode: 'goto' | 'restart', target?: string) {
+    this.transitionStarted = true;
     for (const entity of this.entities) if (entity instanceof Transition) entity.start(mode, target);
   }
 
