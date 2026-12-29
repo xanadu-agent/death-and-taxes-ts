@@ -25,7 +25,7 @@ interface RoomSceneData {
  *
  * Keys: A/D move, space jumps, S lets go of a ledge, the mouse aims and fires,
  * R restarts the game.
- * With the development server only: 1-4 start a new game in that room, H shows collision boxes and
+ * With the development server only: 1-5 start a new game in that room, H shows collision boxes and
  * invisible objects, `?room=rTwo` opens a room directly, and `&boxes` starts with the boxes shown.
  */
 export class RoomScene extends Phaser.Scene {
@@ -81,7 +81,7 @@ export class RoomScene extends Phaser.Scene {
     });
     if (import.meta.env.DEV) {
       keyboard.on('keydown-H', () => this.boxes.setVisible(!this.boxes.visible));
-      ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((key, i) => {
+      ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((key, i) => {
         keyboard.on(`keydown-${key}`, () => this.enter(this.newWorld(game.roomOrder[i]!)));
       });
     }
