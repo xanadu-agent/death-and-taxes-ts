@@ -49,11 +49,12 @@ test('the ending message tallies the coins handed in', () => {
   expect(world.state.coins).toBe(0);
   expect(message.letters).toBe(83);
 
-  // The tally types out under the text at the same 0.25 letters a step.
-  for (let step = 0; step < 120; step++) world.step(NO_INPUT);
+  // Complete from the first step: RoomScene draws a message once, when it is new.
   expect(message.text).toBe(`${Message.TEXT}You found 43 of 57 coins!`);
 
   // The chest fires again on every step the player stays on it; every message shows the same tally.
+  for (let step = 0; step < 120; step++) world.step(NO_INPUT);
   const stacked = world.entities.filter((e): e is Message => e instanceof Message);
-  expect(stacked.every((m) => m.found === 43)).toBe(true);
+  expect(stacked.length).toBeGreaterThan(1);
+  expect(stacked.every((m) => m.text === message.text)).toBe(true);
 });

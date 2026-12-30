@@ -57,7 +57,7 @@ export class LevelChange extends Entity {
 /**
  * Port of oText, the message at the end. The source in the original repository types it out from
  * letter 0; the released HTML5 version, which this follows, starts at letter 83: the whole text.
- * The tally of the coins handed in types out underneath it.
+ * The tally of the coins handed in appears underneath it at once: RoomScene draws a message only when it is new.
  */
 export class Message extends Entity {
   static readonly TEXT = 'Thank you for finding the lost coins!\nPut them in the chest and be on your way!\n';
@@ -71,6 +71,7 @@ export class Message extends Entity {
   }
 
   get text(): string {
-    return (Message.TEXT + `You found ${this.found} of ${TOTAL} coins!`).slice(0, Math.floor(this.letters));
+    const tally = this.letters >= Message.TEXT.length ? `You found ${this.found} of ${TOTAL} coins!` : '';
+    return Message.TEXT.slice(0, Math.floor(this.letters)) + tally;
   }
 }
