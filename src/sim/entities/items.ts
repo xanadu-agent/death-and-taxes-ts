@@ -1,6 +1,7 @@
 import { gmRound, PI } from '../collision.ts';
 import { Enemy } from './enemies.ts';
 import { Entity } from './Entity.ts';
+import { Message } from './flow.ts';
 import { burst, GREEN, YELLOW } from './Particle.ts';
 
 /** Slow up-and-down movement of things to pick up. */
@@ -53,12 +54,18 @@ export class Pit extends Entity {
 }
 
 export class Chest extends Entity {
+  /** The coins handed in. The collision fires again on every step the player stays on the chest,
+   *  and every message then shows the same tally. */
+  private found: number | null = null;
+
   /** The end of the game: hand in the coins. */
   override onCollision() {
+    this.found ??= this.world.state.coins;
     this.world.state.coins = 0;
     this.world.player!.state = 'noop';
     const { width, height } = this.world.room;
-    this.world.spawn('oText', width / 2, height / 2, 'Coins');
+    const message = this.world.spawn('oText', width / 2, height / 2, 'Coins');
+    if (message instanceof Message) message.found = this.found;
   }
 }
 

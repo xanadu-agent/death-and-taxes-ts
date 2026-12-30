@@ -13,6 +13,7 @@ const STOMP_SPEED = -8;
 const GRAB_WIDTH = 20;
 const HURT_TINT = 0xc87896;
 const RESTART_DELAY = 60;
+const COINS_PER_HEART = 10;
 
 /**
  * Port of oPlayer. Speeds are in pixels per step. scaleX is the direction the player faces.
@@ -57,6 +58,9 @@ export class Player extends Walker {
   override onCollision(other: Entity) {
     if (other.object === 'oCoin') {
       this.world.state.coins++;
+      if (this.world.state.coins % COINS_PER_HEART === 0 && this.world.state.hp < this.world.state.maxHp) {
+        this.world.state.hp++;
+      }
       this.world.playSound('aCoin');
       other.destroy();
     } else if (other.object === 'oPit') {
